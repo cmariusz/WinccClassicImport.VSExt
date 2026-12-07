@@ -1,0 +1,7 @@
+# WinCC Classic Import: state files of the MCP server / CLI bridge (port and token)
+.wincc/
+# Local-only Claude Code notes
+CLAUDE.local.md
+# User-generated script outputs
+UserFiles/*
+!UserFiles/.gitkeep
