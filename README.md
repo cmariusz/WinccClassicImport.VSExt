@@ -1,9 +1,9 @@
-# WinCC Classic Import
+# CMsoft Import for WinCC classic
 
 🌐 **[www.cmsoft.com.pl](https://www.cmsoft.com.pl)** — all CMsoft extensions, the shop and contact
 
 <!-- VERSION-BADGE -->
-[![Version](https://img.shields.io/badge/version-1.1.0-blue)](https://marketplace.visualstudio.com/items?itemName=MariuszCzyrnek.wincc-classic-import)
+[![Version](https://img.shields.io/badge/version-1.3.0-blue)](https://marketplace.visualstudio.com/items?itemName=MariuszCzyrnek.wincc-classic-import)
 <!-- /VERSION-BADGE -->
 
 Import, edit, export and compile SIMATIC WinCC V8.1 (classic) projects - screens, tags, alarms, text lists - from VS Code, with Copilot tools and an MCP server.
@@ -57,13 +57,13 @@ PRO comes as a monthly or yearly subscription per seat, or as a one-day pass
 license can cover several computers: the purchase page asks for the number, and
 **Change seats…** in the license panel changes it later. **Release license from
 this computer** and **I already have a license** move a license to another
-computer — see **WinCC Classic Import: Manage License / Subscription** and the
+computer — see **CMsoft Import for WinCC classic: Manage License / Subscription** and the
 shared **CMsoft** item in the status bar.
 
 ## Getting started
 
 1. Open a folder (the projects are imported into `<folder>/WinccImport/`).
-2. Open the **WinCC Classic Import** view in the activity bar and click **Connect**.
+2. Open the **CMsoft Import for WinCC classic** view in the activity bar and click **Connect**.
 3. In the **Project** view, import a component or a single object. The components are the editors of the
    **WinCC Explorer** navigation, in its order - Tag Management, Graphics Designer (with its folders), Alarm Logging,
    Tag Logging, Global Script, Text Library, User Administrator, Picture Tree - and the workspace has the same folders:
@@ -222,4 +222,5 @@ article 6AV6371-…) — and for complying with the Siemens license conditions. 
 partner before you buy PRO; the free trial lets you test the extension with your installation first. CMsoft does
 not sell, grant or check Siemens licenses.
 
-SIMATIC and WinCC are trademarks of Siemens AG. This extension is not affiliated with or endorsed by Siemens AG.
+SIMATIC and WinCC are trademarks of Siemens AG. This extension is not affiliated with or endorsed by Siemens AG;
+*for WinCC classic* in the name *CMsoft Import for WinCC classic* only states which software the extension works with.

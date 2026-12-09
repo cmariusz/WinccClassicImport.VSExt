@@ -1,6 +1,6 @@
 # Terms of Sale
 
-**Product:** WinCC Classic Import — Visual Studio Code extension (`MariuszCzyrnek.wincc-classic-import`)
+**Product:** CMsoft Import for WinCC classic (formerly WinCC Classic Import) — Visual Studio Code extension (`MariuszCzyrnek.wincc-classic-import`)
 **Seller:** Mariusz Czyrnek CM-SOFT, trading as CMsoft, Kornatka 23, 32-410 Dobczyce, Poland, NIP (VAT-ID) PL 894-253-07-59 — `office@cmsoft.com.pl`, <https://shop.cmsoft.com.pl>
 **Version:** 1.0 — 2026-12-09
 
@@ -171,7 +171,7 @@ order number. For a day pass, the rules for short-term licenses of the
 refund requests are assessed individually, for example when the Software does
 not work in your environment and the problem cannot be resolved within a
 reasonable time; include a description of the problem and the diagnostic log
-(*WinCC Classic Import: Show Logs*). A refunded license is revoked. Details:
+(*CMsoft Import for WinCC classic: Show Logs*). A refunded license is revoked. Details:
 the [Refund Policy](https://shop.cmsoft.com.pl/en/zwroty).
 
 ## 10. Support

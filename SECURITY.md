@@ -1,6 +1,6 @@
 # Security Policy
 
-**Product:** WinCC Classic Import — Visual Studio Code extension (`MariuszCzyrnek.wincc-classic-import`)
+**Product:** CMsoft Import for WinCC classic (formerly WinCC Classic Import) — Visual Studio Code extension (`MariuszCzyrnek.wincc-classic-import`)
 **Manufacturer:** Mariusz Czyrnek CM-SOFT, trading as CMsoft, Kornatka 23, 32-410 Dobczyce, Poland, NIP (VAT-ID) PL 894-253-07-59
 **Version:** 1.0 — 2026-11-16
 

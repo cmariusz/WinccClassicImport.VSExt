@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Product:** WinCC Classic Import — Visual Studio Code extension (`MariuszCzyrnek.wincc-classic-import`)
+**Product:** CMsoft Import for WinCC classic (formerly WinCC Classic Import) — Visual Studio Code extension (`MariuszCzyrnek.wincc-classic-import`)
 **Controller:** Mariusz Czyrnek CM-SOFT, trading as CMsoft, Kornatka 23, 32-410 Dobczyce, Poland, NIP (VAT-ID) PL 894-253-07-59 — `office@cmsoft.com.pl`
 **Version:** 1.0 — 2026-12-09 (applies to extension version 1.0.0 and later)
 
@@ -24,7 +24,7 @@ keeps in `.wincc/backups/` before it overwrites an object in WinCC), reads and
 writes the data of the WinCC project you open through the programming
 interfaces of your WinCC installation (Graphics Designer, the data manager,
 Alarm Logging, Tag Logging, Global Script, the Text Library and the User
-Administrator), and writes diagnostic messages to the *WinCC Classic Import*
+Administrator), and writes diagnostic messages to the *CMsoft Import for WinCC classic*
 output channel. This processing happens **entirely on your computer**. The
 Licensor has no access to it.
 
