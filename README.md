@@ -3,7 +3,7 @@
 🌐 **[www.cmsoft.com.pl](https://www.cmsoft.com.pl)** — all CMsoft extensions, the shop and contact
 
 <!-- VERSION-BADGE -->
-[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://marketplace.visualstudio.com/items?itemName=MariuszCzyrnek.wincc-classic-import)
+[![Version](https://img.shields.io/badge/version-1.1.0-blue)](https://marketplace.visualstudio.com/items?itemName=MariuszCzyrnek.wincc-classic-import)
 <!-- /VERSION-BADGE -->
 
 Import, edit, export and compile SIMATIC WinCC V8.1 (classic) projects - screens, tags, alarms, text lists - from VS Code, with Copilot tools and an MCP server.
@@ -94,6 +94,14 @@ and the tag files are checked against Alarm Logging and the tags of the project
 connections). Errors stop the export and are listed in the **Problems** panel with
 their lines (`winccClassicImport.checkBeforeExport` turns the automatic check off).
 
+**A screen changed in WinCC after its import** — the XML view of a screen records
+which state of the screen it was made from. If the screen was changed in WinCC since
+(in the Graphics Designer, or by another export), **Export File to WinCC** does not
+overwrite those changes silently: it asks first — *Overwrite the Changes in WinCC*,
+or cancel and import the screen again to edit its current state. AI agents get the
+same refusal and pass `force` to overwrite. After an export the `.pdl`, the outline
+and the XML in the workspace describe the screen as it is in WinCC.
+
 **Screen outlines** — every import of screens writes `<screen>.outline.json` next to
 the `.pdl`: objects, texts, the tags used, the screens and faceplate types referred
 to and the VBS scripts, read from the file in milliseconds (a whole project in
@@ -146,20 +154,26 @@ PowerShell profile (`notepad $PROFILE`) and call it from the workspace folder:
 
 ```powershell
 function wincc-classic-import {
-    $cli = Get-ChildItem "$env:USERPROFILE\.vscode\extensions\MariuszCzyrnek.wincc-classic-import-*\scripts\wincc-classic-import-cli.js" |
+    # VS Code keeps its extensions in .vscode\extensions, VSCodium in .vscode-oss\extensions
+    $cli = Get-ChildItem "$env:USERPROFILE\.vscode\extensions", "$env:USERPROFILE\.vscode-oss\extensions" `
+               -Directory -Filter 'MariuszCzyrnek.wincc-classic-import-*' -ErrorAction SilentlyContinue |
+           ForEach-Object { Get-Item (Join-Path $_.FullName 'scripts\wincc-classic-import-cli.js') -ErrorAction SilentlyContinue } |
            Sort-Object LastWriteTime | Select-Object -Last 1
-    $code = Join-Path (Split-Path (Split-Path (Get-Command code).Source)) 'Code.exe'
-    $env:ELECTRON_RUN_AS_NODE = '1'   # Code.exe works as Node.js while this is set
-    try { & $code $cli.FullName @args | ForEach-Object { $_ } }   # the pipe makes PowerShell wait for the answer
+    # the editor's own executable: Code.exe (VS Code) or VSCodium.exe, found through `code` / `codium` on the PATH
+    $editor = Get-Command code, codium -ErrorAction SilentlyContinue | Select-Object -First 1
+    $exe = Get-ChildItem (Split-Path (Split-Path $editor.Source)) -Filter '*.exe' |
+           Where-Object { $_.Name -in 'Code.exe', 'VSCodium.exe' } | Select-Object -First 1
+    $env:ELECTRON_RUN_AS_NODE = '1'   # the editor works as Node.js while this is set
+    try { & $exe.FullName $cli.FullName @args | ForEach-Object { $_ } }   # the pipe makes PowerShell wait for the answer
     finally { Remove-Item Env:ELECTRON_RUN_AS_NODE }
 }
 
 wincc-classic-import current_project --pretty
 ```
 
-If VS Code was installed without *Add to PATH*, write the full path of
-`Code.exe` into `$code` (for an installation for the current user
-`"$env:LOCALAPPDATA\Programs\Microsoft VS Code\Code.exe"`).
+If the editor was installed without *Add to PATH*, set `$exe` to its executable
+instead — for example `$exe = Get-Item "$env:LOCALAPPDATA\Programs\Microsoft VS Code\Code.exe"`
+or `$exe = Get-Item "C:\Program Files\VSCodium\VSCodium.exe"`.
 
 AI-generated changes are your responsibility: review and test them before they
 reach a real machine.
