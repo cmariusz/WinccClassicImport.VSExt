@@ -13,6 +13,12 @@ project, import objects into the workspace, edit them with the tools you
 like (Copilot included), export them back and compile — or let an AI agent do
 the round trip through the built-in Language Model tools and MCP server.
 
+[![AI Works with WinCC 8.1: Converting WinCC Unified to WinCC Classic, a Real Example - watch on YouTube](https://img.youtube.com/vi/ugC8AJmD2Wk/maxresdefault.jpg)](https://youtu.be/ugC8AJmD2Wk)
+
+▶ [Watch on YouTube](https://youtu.be/ugC8AJmD2Wk): an AI agent converts a WinCC Unified HMI from TIA Portal V20 to
+WinCC Classic V8.1 with this extension and CMsoft Import for TiaPortal — 16 screens, 6 faceplate pop-ups, 1,372 PLC
+tags and 1,212 alarms — and the result runs in WinCC Runtime with a real S7-1500.
+
 > **Requirements:** Windows, SIMATIC WinCC V7.5 / V8.x (classic) (Siemens AG) installed and licensed —
 > the extension drives it through the programming interfaces of WinCC (Graphics Designer automation, HMIGO and the
 > C interfaces of WinCC/ODK) and does not replace it. You need every Siemens license these uses require on your
@@ -46,9 +52,13 @@ refused before anything is read or changed, and the dialog says what the limit
 is and when the next operation is possible. PRO and the free trial have no
 limits.
 
-PRO comes as a monthly or yearly subscription per seat, with a free trial
-— see **WinCC Classic Import: Manage License / Subscription** and the shared
-**CMsoft** item in the status bar.
+PRO comes as a monthly or yearly subscription per seat, or as a one-day pass
+(paid once, no renewal — for a single job), with a free trial. One
+license can cover several computers: the purchase page asks for the number, and
+**Change seats…** in the license panel changes it later. **Release license from
+this computer** and **I already have a license** move a license to another
+computer — see **WinCC Classic Import: Manage License / Subscription** and the
+shared **CMsoft** item in the status bar.
 
 ## Getting started
 
@@ -78,7 +88,10 @@ Screen** — edit `<type>_fpview.xml`, then **Write Content to WinCC** on it —
 → **Check File (WinCC)**, or just export it: every C script is compiled by the C
 compiler of WinCC, every VB script parsed by the VBScript engine of Windows, the
 object properties, tags, faceplate types and screens are checked against the
-project. Errors stop the export and are listed in the **Problems** panel with
+project. The CSV files of Alarm Logging (single alarms, message classes, groups)
+and the tag files are checked against Alarm Logging and the tags of the project
+(columns, duplicates, classes, types, trigger tags and their bits, priorities,
+connections). Errors stop the export and are listed in the **Problems** panel with
 their lines (`winccClassicImport.checkBeforeExport` turns the automatic check off).
 
 **Screen outlines** — every import of screens writes `<screen>.outline.json` next to
